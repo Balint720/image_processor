@@ -1,0 +1,1071 @@
+{
+	"archive" : {},
+	"artifacts" : 
+	[
+		{
+			"path" : "libraries/image_loc_mapper/libimage_loc_mapper.a"
+		}
+	],
+	"backtrace" : 1,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"target_link_libraries",
+			"target_sources",
+			"include_directories"
+		],
+		"files" : 
+		[
+			"libraries/image_loc_mapper/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 4,
+				"parent" : 0
+			},
+			{
+				"command" : 1,
+				"file" : 0,
+				"line" : 6,
+				"parent" : 0
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 11,
+				"parent" : 0
+			},
+			{
+				"command" : 3,
+				"file" : 0,
+				"line" : 2,
+				"parent" : 0
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 9
+	},
+	"compileDependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "opencv_calib3d::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_core::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_dnn::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_features2d::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_flann::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_highgui::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_imgcodecs::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_imgproc::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_ml::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_objdetect::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_photo::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_stitching::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_video::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_videoio::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_alphamat::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_aruco::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_bgsegm::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_bioinspired::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_ccalib::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_cvv::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_datasets::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_dnn_objdetect::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_dnn_superres::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_dpm::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_face::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_freetype::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_fuzzy::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_hdf::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_hfs::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_img_hash::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_intensity_transform::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_line_descriptor::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_mcc::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_optflow::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_phase_unwrapping::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_plot::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_quality::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_rapid::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_reg::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_rgbd::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_saliency::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_shape::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_signal::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_stereo::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_structured_light::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_superres::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_surface_matching::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_text::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_tracking::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_videostab::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_viz::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_wechat_qrcode::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_ximgproc::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_xobjdetect::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_xphoto::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "image_details::@7e927b3cff8868175976"
+		}
+	],
+	"compileGroups" : 
+	[
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "-g"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 3,
+					"path" : "/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_loc_mapper/inc"
+				},
+				{
+					"backtrace" : 2,
+					"path" : "/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_details/inc"
+				},
+				{
+					"backtrace" : 4,
+					"isSystem" : true,
+					"path" : "/usr/include/opencv4"
+				}
+			],
+			"language" : "CXX",
+			"sourceIndexes" : 
+			[
+				0,
+				1
+			]
+		}
+	],
+	"fileSets" : 
+	[
+		{
+			"baseDirectories" : 
+			[
+				"libraries/image_loc_mapper/inc"
+			],
+			"name" : "HEADERS",
+			"type" : "HEADERS",
+			"visibility" : "PUBLIC"
+		}
+	],
+	"id" : "image_loc_mapper::@0ac9f588296baf3fb4d0",
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "opencv_calib3d::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_core::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_dnn::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_features2d::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_flann::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_highgui::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_imgcodecs::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_imgproc::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_ml::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_objdetect::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_photo::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_stitching::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_video::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_videoio::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_alphamat::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_aruco::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_bgsegm::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_bioinspired::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_ccalib::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_cvv::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_datasets::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_dnn_objdetect::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_dnn_superres::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_dpm::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_face::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_freetype::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_fuzzy::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_hdf::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_hfs::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_img_hash::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_intensity_transform::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_line_descriptor::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_mcc::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_optflow::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_phase_unwrapping::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_plot::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_quality::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_rapid::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_reg::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_rgbd::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_saliency::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_shape::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_signal::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_stereo::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_structured_light::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_superres::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_surface_matching::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_text::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_tracking::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_videostab::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_viz::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_wechat_qrcode::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_ximgproc::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_xobjdetect::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_xphoto::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "image_details::@7e927b3cff8868175976"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "opencv_calib3d::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_core::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_dnn::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_features2d::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_flann::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_highgui::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_imgcodecs::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_imgproc::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_ml::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_objdetect::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_photo::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_stitching::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_video::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_videoio::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_alphamat::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_aruco::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_bgsegm::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_bioinspired::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_ccalib::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_cvv::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_datasets::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_dnn_objdetect::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_dnn_superres::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_dpm::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_face::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_freetype::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_fuzzy::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_hdf::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_hfs::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_img_hash::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_intensity_transform::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_line_descriptor::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_mcc::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_optflow::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_phase_unwrapping::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_plot::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_quality::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_rapid::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_reg::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_rgbd::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_saliency::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_shape::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_signal::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_stereo::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_structured_light::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_superres::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_surface_matching::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_text::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_tracking::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_videostab::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_viz::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_wechat_qrcode::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_ximgproc::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_xobjdetect::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_xphoto::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "image_details::@7e927b3cff8868175976"
+		}
+	],
+	"linkLibraries" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "opencv_calib3d::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_core::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_dnn::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_features2d::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_flann::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_highgui::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_imgcodecs::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_imgproc::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_ml::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_objdetect::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_photo::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_stitching::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_video::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_videoio::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_alphamat::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_aruco::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_bgsegm::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_bioinspired::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_ccalib::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_cvv::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_datasets::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_dnn_objdetect::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_dnn_superres::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_dpm::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_face::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_freetype::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_fuzzy::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_hdf::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_hfs::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_img_hash::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_intensity_transform::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_line_descriptor::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_mcc::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_optflow::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_phase_unwrapping::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_plot::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_quality::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_rapid::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_reg::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_rgbd::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_saliency::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_shape::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_signal::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_stereo::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_structured_light::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_superres::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_surface_matching::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_text::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_tracking::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_videostab::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_viz::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_wechat_qrcode::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_ximgproc::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_xobjdetect::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "opencv_xphoto::@0ac9f588296baf3fb4d0"
+		},
+		{
+			"backtrace" : 2,
+			"id" : "image_details::@7e927b3cff8868175976"
+		}
+	],
+	"name" : "image_loc_mapper",
+	"nameOnDisk" : "libimage_loc_mapper.a",
+	"paths" : 
+	{
+		"build" : "libraries/image_loc_mapper",
+		"source" : "libraries/image_loc_mapper"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				0,
+				1
+			]
+		},
+		{
+			"name" : "Header Files",
+			"sourceIndexes" : 
+			[
+				2,
+				3,
+				4
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 3,
+			"compileGroupIndex" : 0,
+			"path" : "libraries/image_loc_mapper/src/mapper.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 3,
+			"compileGroupIndex" : 0,
+			"path" : "libraries/image_loc_mapper/src/cs2_camera.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 3,
+			"path" : "libraries/image_loc_mapper/inc/image_loc_mapper/mapper.hpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 3,
+			"path" : "libraries/image_loc_mapper/inc/image_loc_mapper/coords.hpp",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 3,
+			"path" : "libraries/image_loc_mapper/inc/image_loc_mapper/cs2_camera.hpp",
+			"sourceGroupIndex" : 1
+		}
+	],
+	"type" : "STATIC_LIBRARY"
+}

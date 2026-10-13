@@ -1,0 +1,13 @@
+/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/CMakeFiles/image_processor.dir
+/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/CMakeFiles/edit_cache.dir
+/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/CMakeFiles/rebuild_cache.dir
+/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/CMakeFiles/edit_cache.dir
+/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/CMakeFiles/rebuild_cache.dir
+/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/image_details/CMakeFiles/edit_cache.dir
+/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/image_details/CMakeFiles/rebuild_cache.dir
+/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/image_loc_mapper/CMakeFiles/image_loc_mapper.dir
+/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/image_loc_mapper/CMakeFiles/edit_cache.dir
+/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/image_loc_mapper/CMakeFiles/rebuild_cache.dir
+/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir
+/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/image_manip_methods/CMakeFiles/edit_cache.dir
+/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/image_manip_methods/CMakeFiles/rebuild_cache.dir

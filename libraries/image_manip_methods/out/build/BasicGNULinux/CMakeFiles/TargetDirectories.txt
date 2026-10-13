@@ -1,0 +1,3 @@
+/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/CMakeFiles/image_processor.dir
+/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/CMakeFiles/edit_cache.dir
+/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/CMakeFiles/rebuild_cache.dir

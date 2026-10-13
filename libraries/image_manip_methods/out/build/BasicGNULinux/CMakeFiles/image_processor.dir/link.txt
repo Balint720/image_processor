@@ -1,0 +1,1 @@
+/usr/bin/g++ -g -Wl,--dependency-file=CMakeFiles/image_processor.dir/link.d CMakeFiles/image_processor.dir/main.cpp.o -o image_processor

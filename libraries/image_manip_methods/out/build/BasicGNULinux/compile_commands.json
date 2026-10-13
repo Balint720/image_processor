@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux",
+  "command": "/usr/bin/g++   -g -o CMakeFiles/image_processor.dir/main.cpp.o -c /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/main.cpp",
+  "file": "/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/main.cpp",
+  "output": "CMakeFiles/image_processor.dir/main.cpp.o"
+}
+]

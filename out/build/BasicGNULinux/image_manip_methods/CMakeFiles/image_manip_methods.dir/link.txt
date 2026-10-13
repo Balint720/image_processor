@@ -1,0 +1,2 @@
+/usr/bin/ar qc libimage_manip_methods.a CMakeFiles/image_manip_methods.dir/src/remove.cpp.o
+/usr/bin/ranlib libimage_manip_methods.a
