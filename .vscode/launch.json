@@ -43,6 +43,18 @@
             "args": [
                 "${folderInput}"
             ]
+        },
+        {
+            "name": "Debug Project Test Folder",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${command:cmake.launchTargetPath}",
+            "cwd": "${workspaceFolder}",
+            "stopAtEntry": false,
+            "MIMode": "gdb",
+            "args": [
+                "./image_test_folders/${input:folderPath}"
+            ]
         }
     ]
 }

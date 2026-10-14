@@ -141,7 +141,6 @@ image_processor: \
   /usr/lib/gcc/x86_64-linux-gnu/15/libgcc.a \
   /usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o \
-  /usr/lib/x86_64-linux-gnu/libopencv_imgproc.so.4.10.0 \
   /usr/lib/x86_64-linux-gnu/libjpeg.so.8 \
   /usr/lib/i386-linux-gnu/libwebp.so.7 \
   /usr/lib/x86_64-linux-gnu/libwebp.so.7 \
@@ -639,8 +638,6 @@ libraries/image_loc_mapper/libimage_loc_mapper.a:
 /usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o:
-
-/usr/lib/x86_64-linux-gnu/libopencv_imgproc.so.4.10.0:
 
 /usr/lib/x86_64-linux-gnu/libjpeg.so.8:
 

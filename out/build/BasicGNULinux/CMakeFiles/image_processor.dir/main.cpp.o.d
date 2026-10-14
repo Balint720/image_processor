@@ -162,11 +162,6 @@ CMakeFiles/image_processor.dir/main.cpp.o: \
  /usr/include/c++/15/bits/ostream.tcc /usr/include/c++/15/istream \
  /usr/include/c++/15/bits/istream.tcc \
  /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/inc/remove.hpp \
- /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_loc_mapper/inc/image_loc_mapper/mapper.hpp \
- /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_details/inc/image_details/classes.hpp \
- /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_loc_mapper/inc/image_loc_mapper/coords.hpp \
- /usr/include/opencv4/opencv2/opencv.hpp \
- /usr/include/opencv4/opencv2/opencv_modules.hpp \
  /usr/include/opencv4/opencv2/core.hpp \
  /usr/include/opencv4/opencv2/core/cvdef.h \
  /usr/include/opencv4/opencv2/core/version.hpp /usr/include/c++/15/limits \
@@ -181,6 +176,7 @@ CMakeFiles/image_processor.dir/main.cpp.o: \
  /usr/lib/gcc/x86_64-linux-gnu/15/include/mmintrin.h \
  /usr/lib/gcc/x86_64-linux-gnu/15/include/mm_malloc.h \
  /usr/include/c++/15/stdlib.h /usr/include/opencv4/opencv2/core/base.hpp \
+ /usr/include/opencv4/opencv2/opencv_modules.hpp \
  /usr/include/c++/15/climits \
  /usr/lib/gcc/x86_64-linux-gnu/15/include/limits.h \
  /usr/lib/gcc/x86_64-linux-gnu/15/include/syslimits.h \
@@ -274,6 +270,11 @@ CMakeFiles/image_processor.dir/main.cpp.o: \
  /usr/include/opencv4/opencv2/core/optim.hpp \
  /usr/include/opencv4/opencv2/core/ovx.hpp \
  /usr/include/opencv4/opencv2/core/cvdef.h \
+ /usr/include/opencv4/opencv2/imgcodecs.hpp \
+ /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_loc_mapper/inc/image_loc_mapper/mapper.hpp \
+ /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_details/inc/image_details/classes.hpp \
+ /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_loc_mapper/inc/image_loc_mapper/coords.hpp \
+ /usr/include/opencv4/opencv2/opencv.hpp \
  /usr/include/opencv4/opencv2/calib3d.hpp \
  /usr/include/opencv4/opencv2/features2d.hpp \
  /usr/include/opencv4/opencv2/flann/miniflann.hpp \
@@ -335,7 +336,6 @@ CMakeFiles/image_processor.dir/main.cpp.o: \
  /usr/include/opencv4/opencv2/flann/timer.h \
  /usr/include/opencv4/opencv2/flann/sampling.h \
  /usr/include/opencv4/opencv2/highgui.hpp \
- /usr/include/opencv4/opencv2/imgcodecs.hpp \
  /usr/include/opencv4/opencv2/videoio.hpp \
  /usr/include/opencv4/opencv2/imgproc.hpp \
  /usr/include/opencv4/opencv2/imgproc/segmentation.hpp \
