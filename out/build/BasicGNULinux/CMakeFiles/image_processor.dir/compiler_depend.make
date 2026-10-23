@@ -6,6 +6,7 @@ CMakeFiles/image_processor.dir/main.cpp.o: /home/ram/Projects/counter_strike_cv/
   /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_loc_mapper/inc/image_loc_mapper/coords.hpp \
   /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_loc_mapper/inc/image_loc_mapper/mapper.hpp \
   /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/inc/remove.hpp \
+  /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/machine_learning_utils/inc/machine_learning_utils/ultralytics_label_writer.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
   /usr/include/asm-generic/errno-base.h \
@@ -980,6 +981,8 @@ CMakeFiles/image_processor.dir/main.cpp.o:
 
 /usr/lib/x86_64-linux-gnu/libaec.so.0:
 
+/usr/lib/x86_64-linux-gnu/libabsl_utf8_for_code_point.so.20260107:
+
 /usr/include/opencv4/opencv2/core/vsx_utils.hpp:
 
 /usr/lib/x86_64-linux-gnu/libsasl2.so.2:
@@ -1098,10 +1101,6 @@ CMakeFiles/image_processor.dir/main.cpp.o:
 
 /usr/include/c++/15/istream:
 
-/usr/lib/x86_64-linux-gnu/libproj.so.25:
-
-/usr/include/c++/15/iostream:
-
 /usr/include/c++/15/limits:
 
 /usr/include/x86_64-linux-gnu/c++/15/bits/gthr-default.h:
@@ -1168,10 +1167,6 @@ CMakeFiles/image_processor.dir/main.cpp.o:
 
 /usr/include/opencv4/opencv2/stitching/detail/motion_estimators.hpp:
 
-/usr/include/c++/15/bits/vector.tcc:
-
-/usr/include/c++/15/climits:
-
 /usr/include/opencv4/opencv2/core/mat.inl.hpp:
 
 /usr/lib/x86_64-linux-gnu/libjbig.so.0:
@@ -1195,20 +1190,6 @@ CMakeFiles/image_processor.dir/main.cpp.o:
 /usr/lib/x86_64-linux-gnu/liblber.so.2:
 
 /usr/include/opencv4/opencv2/objdetect/detection_based_tracker.hpp:
-
-/usr/include/c++/15/bits/locale_classes.tcc:
-
-/usr/lib/x86_64-linux-gnu/libm.so.6:
-
-/usr/include/c++/15/bits/hash_bytes.h:
-
-/usr/lib/x86_64-linux-gnu/libopencv_aruco.so.4.10.0:
-
-/usr/include/c++/15/algorithm:
-
-/usr/include/x86_64-linux-gnu/bits/math-vector.h:
-
-/usr/include/x86_64-linux-gnu/c++/15/bits/time_members.h:
 
 /usr/lib/x86_64-linux-gnu/libfygm.so.0:
 
@@ -1330,6 +1311,18 @@ libraries/image_loc_mapper/libimage_loc_mapper.a:
 
 /usr/include/c++/15/concepts:
 
+/usr/include/c++/15/bits/basic_string.tcc:
+
+/usr/include/c++/15/bits/streambuf.tcc:
+
+/usr/include/c++/15/bits/stringfwd.h:
+
+/usr/lib/i386-linux-gnu/libtasn1.so.6:
+
+/usr/include/c++/15/fstream:
+
+/usr/include/assert.h:
+
 /usr/lib/x86_64-linux-gnu/libopencv_videoio.so.4.10.0:
 
 /usr/include/opencv4/opencv2/core/matx.hpp:
@@ -1422,6 +1415,32 @@ libraries/image_loc_mapper/libimage_loc_mapper.a:
 
 /usr/include/c++/15/bits/functexcept.h:
 
+/usr/lib/x86_64-linux-gnu/libproj.so.25:
+
+/usr/include/c++/15/iostream:
+
+/usr/include/c++/15/climits:
+
+/usr/include/c++/15/bits/vector.tcc:
+
+/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/machine_learning_utils/inc/machine_learning_utils/ultralytics_label_writer.hpp:
+
+/usr/lib/x86_64-linux-gnu/libopencv_tracking.so.4.10.0:
+
+/usr/include/ctype.h:
+
+/usr/include/c++/15/bits/locale_conv.h:
+
+/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_loc_mapper/inc/image_loc_mapper/mapper.hpp:
+
+/usr/lib/x86_64-linux-gnu/liburiparser.so.1:
+
+/usr/include/opencv4/opencv2/core/cuda.hpp:
+
+/usr/include/c++/15/cwchar:
+
+/usr/lib/x86_64-linux-gnu/libabsl_time.so.20260107:
+
 /usr/include/opencv4/opencv2/core/cvstd.hpp:
 
 /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_loc_mapper/inc/image_loc_mapper/coords.hpp:
@@ -1429,18 +1448,6 @@ libraries/image_loc_mapper/libimage_loc_mapper.a:
 /usr/include/c++/15/tr1/modified_bessel_func.tcc:
 
 /usr/include/c++/15/bits/atomic_lockfree_defines.h:
-
-/usr/include/c++/15/bits/stringfwd.h:
-
-/usr/lib/i386-linux-gnu/libtasn1.so.6:
-
-/usr/include/c++/15/bits/basic_string.tcc:
-
-/usr/include/c++/15/bits/streambuf.tcc:
-
-/usr/include/c++/15/fstream:
-
-/usr/include/assert.h:
 
 /usr/lib/x86_64-linux-gnu/libOpenEXR-3_1.so.30:
 
@@ -1512,21 +1519,19 @@ libraries/image_loc_mapper/libimage_loc_mapper.a:
 
 /usr/include/c++/15/bits/version.h:
 
-/usr/lib/x86_64-linux-gnu/libopencv_tracking.so.4.10.0:
+/usr/lib/x86_64-linux-gnu/libm.so.6:
 
-/usr/include/ctype.h:
+/usr/include/c++/15/bits/hash_bytes.h:
 
-/usr/include/c++/15/bits/locale_conv.h:
+/usr/lib/x86_64-linux-gnu/libopencv_aruco.so.4.10.0:
 
-/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_loc_mapper/inc/image_loc_mapper/mapper.hpp:
+/usr/include/c++/15/algorithm:
 
-/usr/lib/x86_64-linux-gnu/liburiparser.so.1:
+/usr/include/x86_64-linux-gnu/bits/math-vector.h:
 
-/usr/include/opencv4/opencv2/core/cuda.hpp:
+/usr/include/x86_64-linux-gnu/c++/15/bits/time_members.h:
 
-/usr/include/c++/15/cwchar:
-
-/usr/lib/x86_64-linux-gnu/libabsl_time.so.20260107:
+/usr/include/c++/15/bits/locale_classes.tcc:
 
 /usr/include/c++/15/backward/binders.h:
 
@@ -1648,6 +1653,10 @@ libraries/image_manip_methods/libimage_manip_methods.a:
 
 /usr/include/c++/15/clocale:
 
+/usr/include/c++/15/bits/char_traits.h:
+
+/usr/include/c++/15/cctype:
+
 /usr/include/c++/15/bits/stl_queue.h:
 
 /usr/lib/x86_64-linux-gnu/libjxl_threads.so.0.11:
@@ -1693,10 +1702,6 @@ libraries/image_manip_methods/libimage_manip_methods.a:
 /usr/include/c++/15/bits/utility.h:
 
 /usr/include/x86_64-linux-gnu/bits/types.h:
-
-/usr/include/c++/15/bits/char_traits.h:
-
-/usr/include/c++/15/cctype:
 
 /usr/include/opencv4/opencv2/dnn/dict.hpp:
 
@@ -2203,5 +2208,3 @@ libraries/image_manip_methods/libimage_manip_methods.a:
 /usr/lib/x86_64-linux-gnu/libabsl_strings_internal.so.20260107:
 
 /usr/lib/x86_64-linux-gnu/libabsl_synchronization.so.20260107:
-
-/usr/lib/x86_64-linux-gnu/libabsl_utf8_for_code_point.so.20260107:

@@ -1,7 +1,7 @@
 [
 {
   "directory": "/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux",
-  "command": "/usr/bin/g++  -I/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/inc -I/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_loc_mapper/inc -I/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_details/inc -isystem /usr/include/opencv4 -g -o CMakeFiles/image_processor.dir/main.cpp.o -c /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/main.cpp",
+  "command": "/usr/bin/g++  -I/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/inc -I/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_loc_mapper/inc -I/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_details/inc -I/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/machine_learning_utils/inc -isystem /usr/include/opencv4 -g -o CMakeFiles/image_processor.dir/main.cpp.o -c /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/main.cpp",
   "file": "/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/main.cpp",
   "output": "CMakeFiles/image_processor.dir/main.cpp.o"
 },

@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/g++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/inc -I/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_loc_mapper/inc -I/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_details/inc -isystem /usr/include/opencv4
+CXX_INCLUDES = -I/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/inc -I/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_loc_mapper/inc -I/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_details/inc -I/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/machine_learning_utils/inc -isystem /usr/include/opencv4
 
 CXX_FLAGS = -g
 

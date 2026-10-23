@@ -88,24 +88,28 @@ clean: libraries/clean
 libraries/all: libraries/image_details/all
 libraries/all: libraries/image_loc_mapper/all
 libraries/all: libraries/image_manip_methods/all
+libraries/all: libraries/machine_learning_utils/all
 .PHONY : libraries/all
 
 # Recursive "codegen" directory target.
 libraries/codegen: libraries/image_details/codegen
 libraries/codegen: libraries/image_loc_mapper/codegen
 libraries/codegen: libraries/image_manip_methods/codegen
+libraries/codegen: libraries/machine_learning_utils/codegen
 .PHONY : libraries/codegen
 
 # Recursive "preinstall" directory target.
 libraries/preinstall: libraries/image_details/preinstall
 libraries/preinstall: libraries/image_loc_mapper/preinstall
 libraries/preinstall: libraries/image_manip_methods/preinstall
+libraries/preinstall: libraries/machine_learning_utils/preinstall
 .PHONY : libraries/preinstall
 
 # Recursive "clean" directory target.
 libraries/clean: libraries/image_details/clean
 libraries/clean: libraries/image_loc_mapper/clean
 libraries/clean: libraries/image_manip_methods/clean
+libraries/clean: libraries/machine_learning_utils/clean
 .PHONY : libraries/clean
 
 #=============================================================================
@@ -164,6 +168,25 @@ libraries/image_manip_methods/preinstall:
 # Recursive "clean" directory target.
 libraries/image_manip_methods/clean: libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/clean
 .PHONY : libraries/image_manip_methods/clean
+
+#=============================================================================
+# Directory level rules for directory libraries/machine_learning_utils
+
+# Recursive "all" directory target.
+libraries/machine_learning_utils/all:
+.PHONY : libraries/machine_learning_utils/all
+
+# Recursive "codegen" directory target.
+libraries/machine_learning_utils/codegen:
+.PHONY : libraries/machine_learning_utils/codegen
+
+# Recursive "preinstall" directory target.
+libraries/machine_learning_utils/preinstall:
+.PHONY : libraries/machine_learning_utils/preinstall
+
+# Recursive "clean" directory target.
+libraries/machine_learning_utils/clean:
+.PHONY : libraries/machine_learning_utils/clean
 
 #=============================================================================
 # Target rules for target CMakeFiles/image_processor.dir

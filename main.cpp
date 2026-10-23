@@ -4,6 +4,9 @@
 #include <fstream>
 #include <cstring>
 #include <filesystem>
+#include <opencv2/imgcodecs.hpp>
+#include <string_view>
+#include "machine_learning_utils/ultralytics_label_writer.hpp"
 
 static constexpr size_t MAX_ARRAY_SIZE = 200;
 
@@ -32,12 +35,74 @@ void getHitboxMasks(std::string_view folder_path) {
     }
 }
 
+std::vector<std::vector<std::vector<cv::Point>>> drawContours(std::string_view folder_path) {
+    std::vector<std::vector<std::vector<cv::Point>>> contours {};
+    contours.reserve(50);
+
+    image_manip::MaskExtractor contourer {};
+    machine_learning_utils::UltralyticsLabelWriter label_writer {};
+
+    for (const auto& entry : std::filesystem::directory_iterator(folder_path)) {
+        std::string label_stem = entry.path().stem().string();
+        constexpr std::string_view mask_suffix = "_mask";
+        if (label_stem.size() < mask_suffix.size() ||
+            label_stem.compare(label_stem.size() - mask_suffix.size(), mask_suffix.size(), mask_suffix) != 0) {
+            continue;
+        }
+
+        const auto image_contours = contourer.contour(entry.path().string(), "_contour");
+        contours.push_back(image_contours);
+
+        const cv::Mat source_image = cv::imread(entry.path().string(), cv::IMREAD_GRAYSCALE);
+        if (source_image.empty()) {
+            std::cerr << "Could not read mask image for YOLO labels: " << entry.path() << '\n';
+            continue;
+        }
+
+        label_stem.resize(label_stem.size() - mask_suffix.size());
+        const std::filesystem::path label_path =
+            entry.path().parent_path() / (label_stem + ".txt");
+        std::vector<std::vector<cv::Point>> label_contours;
+        label_contours.reserve(image_contours.size());
+        for (const auto& contour : image_contours) {
+            if (contour.size() >= 3) {
+                label_contours.push_back(contour);
+            }
+        }
+        if (label_contours.size() != image_contours.size()) {
+            std::cerr << "Skipped " << image_contours.size() - label_contours.size()
+                      << " contour(s) with fewer than three points in " << entry.path() << '\n';
+        }
+
+        const std::vector<int> labels(label_contours.size(), 0);
+        label_writer.write(
+            label_path,
+            labels,
+            label_contours,
+            source_image.cols,
+            source_image.rows);
+    }
+
+    return contours;
+}
+
 void applyLaplace(std::string_view folder_path) {
     std::vector<fs::directory_entry> file_entries;
 
     image_manip::MaskExtractor laplacer {};
     for (const auto &entry : std::filesystem::directory_iterator(folder_path)) {
         laplacer.laplace(entry.path(), "_laplaced");
+    }
+}
+
+void getMaskDirectly(std::string_view folder_path) {
+    std::vector<fs::directory_entry> file_entries;
+
+    image_manip::MaskExtractor mask_getter {};
+    for (const auto &entry : std::filesystem::directory_iterator(folder_path)) {
+        if (entry.path().string().find("hitbox") != std::string::npos) {
+            mask_getter.hsv_test(entry.path(), "_mask");
+        }
     }
 }
 
@@ -63,7 +128,9 @@ int main(int argc, char** argv){
 
     std::cout << "Folder path: " << folder_path_str << std::endl;
     
-    applyLaplace(folder_path_str);
+    //getHitboxMasks(folder_path_str);
+    auto contours = drawContours(folder_path_str);
+
 
 
     return 0;

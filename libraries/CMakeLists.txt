@@ -1,3 +1,4 @@
 add_subdirectory(image_details)
 add_subdirectory(image_loc_mapper)
 add_subdirectory(image_manip_methods)
+add_subdirectory(machine_learning_utils)

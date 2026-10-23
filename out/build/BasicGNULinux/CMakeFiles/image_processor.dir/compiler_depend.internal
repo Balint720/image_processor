@@ -7,6 +7,7 @@ CMakeFiles/image_processor.dir/main.cpp.o
  /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_loc_mapper/inc/image_loc_mapper/coords.hpp
  /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_loc_mapper/inc/image_loc_mapper/mapper.hpp
  /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/inc/remove.hpp
+ /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/machine_learning_utils/inc/machine_learning_utils/ultralytics_label_writer.hpp
  /usr/include/alloca.h
  /usr/include/asm-generic/bitsperlong.h
  /usr/include/asm-generic/errno-base.h

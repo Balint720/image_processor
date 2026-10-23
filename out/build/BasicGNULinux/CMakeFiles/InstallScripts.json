@@ -5,7 +5,8 @@
 		"/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/cmake_install.cmake",
 		"/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/image_details/cmake_install.cmake",
 		"/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/image_loc_mapper/cmake_install.cmake",
-		"/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/image_manip_methods/cmake_install.cmake"
+		"/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/image_manip_methods/cmake_install.cmake",
+		"/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/machine_learning_utils/cmake_install.cmake"
 	],
 	"Parallel" : false
 }
