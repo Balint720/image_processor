@@ -276,4 +276,5 @@ libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/remove.cpp.
  /usr/include/opencv4/opencv2/highgui.hpp \
  /usr/include/opencv4/opencv2/videoio.hpp \
  /usr/include/opencv4/opencv2/imgproc.hpp \
- /usr/include/opencv4/opencv2/imgproc/segmentation.hpp
+ /usr/include/opencv4/opencv2/imgproc/segmentation.hpp \
+ /usr/include/opencv4/opencv2/alphamat.hpp

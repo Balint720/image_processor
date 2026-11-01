@@ -45,6 +45,8 @@ namespace image_manip {
 
             int hsv_test(const std::string &path_img_from, const std::string &suffix);
 
+            std::vector<cv::Point> generate_outline(const std::string &path_img_from, const std::string &suffix);
+
             std::vector<std::vector<cv::Point>> contour(const std::string &path_img_from, const std::string &suffix);
     };
 }

@@ -187,6 +187,7 @@ libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/remove.cpp.
  /usr/include/linux/types.h
  /usr/include/locale.h
  /usr/include/math.h
+ /usr/include/opencv4/opencv2/alphamat.hpp
  /usr/include/opencv4/opencv2/core.hpp
  /usr/include/opencv4/opencv2/core/base.hpp
  /usr/include/opencv4/opencv2/core/bufferpool.hpp

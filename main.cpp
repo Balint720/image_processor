@@ -86,6 +86,57 @@ std::vector<std::vector<std::vector<cv::Point>>> drawContours(std::string_view f
     return contours;
 }
 
+std::vector<std::vector<cv::Point>> drawOutline(std::string_view folder_path) {
+    std::vector<std::vector<cv::Point>> contours {};
+    contours.reserve(50);
+
+    image_manip::MaskExtractor contourer {};
+    machine_learning_utils::UltralyticsLabelWriter label_writer {};
+
+    for (const auto& entry : std::filesystem::directory_iterator(folder_path)) {
+        std::string label_stem = entry.path().stem().string();
+        constexpr std::string_view mask_suffix = "_mask";
+        if (label_stem.size() < mask_suffix.size() ||
+            label_stem.compare(label_stem.size() - mask_suffix.size(), mask_suffix.size(), mask_suffix) != 0) {
+            continue;
+        }
+
+        const auto image_contours = contourer.generate_outline(entry.path().string(), "_contour");
+        contours.push_back(image_contours);
+
+        const cv::Mat source_image = cv::imread(entry.path().string(), cv::IMREAD_GRAYSCALE);
+        if (source_image.empty()) {
+            std::cerr << "Could not read mask image for YOLO labels: " << entry.path() << '\n';
+            continue;
+        }
+
+        label_stem.resize(label_stem.size() - mask_suffix.size());
+        const std::filesystem::path label_path = entry.path().parent_path() / (label_stem + ".txt");
+        /*
+        std::vector<std::vector<cv::Point>> label_contours;
+        label_contours.reserve(image_contours.size());
+        for (const auto& contour : image_contours) {
+            if (contour.size() >= 3) {
+                label_contours.push_back(contour);
+            }
+        }
+        if (label_contours.size() != image_contours.size()) {
+            std::cerr << "Skipped " << image_contours.size() - label_contours.size()
+                      << " contour(s) with fewer than three points in " << entry.path() << '\n';
+        }
+        */
+        const std::vector<int> labels(contours.size(), 0);
+        label_writer.write(
+            label_path,
+            labels,
+            contours,
+            source_image.cols,
+            source_image.rows);
+    }
+
+    return contours;
+}
+
 void applyLaplace(std::string_view folder_path) {
     std::vector<fs::directory_entry> file_entries;
 
@@ -129,7 +180,7 @@ int main(int argc, char** argv){
     std::cout << "Folder path: " << folder_path_str << std::endl;
     
     //getHitboxMasks(folder_path_str);
-    auto contours = drawContours(folder_path_str);
+    auto contours = drawOutline(folder_path_str);
 
 
 

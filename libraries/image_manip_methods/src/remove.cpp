@@ -8,6 +8,7 @@
 
 #include <opencv2/highgui.hpp>
 #include <opencv2/imgproc.hpp>
+#include <opencv2/alphamat.hpp>
 
 #include <iostream>
 #include <string>
@@ -78,6 +79,53 @@ namespace image_manip {
         cv::imwrite(newpath, result);
         
         return contours;
+    }
+
+    std::vector<cv::Point> MaskExtractor::generate_outline(const std::string& path_img_from, const std::string& suffix) {
+        cv::Mat mask = ImageLoader::readImageFromPath(path_img_from, cv::IMREAD_GRAYSCALE);
+
+        if (mask.empty())
+        {
+            std::cout << "Could not read image\n";
+            return {};
+        }
+
+        // Expand nearby body parts
+        cv::Mat dilated;
+        cv::Mat kernel = cv::getStructuringElement(cv::MORPH_ELLIPSE, cv::Size(15, 15));
+
+        cv::dilate(mask, dilated, kernel);
+
+        // Fill small gaps
+        cv::morphologyEx(dilated, dilated, cv::MORPH_CLOSE, kernel);
+
+        std::vector<std::vector<cv::Point>> contours;
+        cv::findContours(dilated, contours, cv::RETR_EXTERNAL, cv::CHAIN_APPROX_NONE);
+
+        if (contours.empty())
+            return {};
+
+        auto largest = std::max_element(
+            contours.begin(),
+            contours.end(),
+            [](const auto& a, const auto& b)
+            {
+                return cv::contourArea(a) < cv::contourArea(b);
+            });
+
+        // Optional simplification
+        std::vector<cv::Point> outline;
+        cv::approxPolyDP(*largest, outline, 3.0, true);
+
+        cv::Mat result = cv::Mat::zeros(mask.size(), CV_8UC1);
+
+        cv::drawContours( result, std::vector<std::vector<cv::Point>>{outline}, 0, cv::Scalar(255), 2);
+
+        std::string newpath = ImageLoader::addSuffixToPathWithFileExtension(path_img_from, suffix);
+
+        cv::imwrite(newpath, result);
+
+        return outline;
     }
 
     int MaskExtractor::laplace(const std::string &path_img_from, const std::string &suffix) {
