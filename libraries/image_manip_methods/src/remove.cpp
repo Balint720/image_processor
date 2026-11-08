@@ -1,13 +1,12 @@
 /*
  * Remove one image from another, leaving only parts that are different
  */
+
+ #define SHOWSTEPS
  
 #include "remove.hpp"
 
-
-
 #include <opencv2/highgui.hpp>
-#include <opencv2/imgproc.hpp>
 #include <opencv2/alphamat.hpp>
 
 #include <iostream>
@@ -20,9 +19,16 @@ namespace image_manip {
     cv::Mat ImageLoader::readImageFromPath(const std::string &path, cv::ImreadModes mode) {
         std::string path_cv = cv::samples::findFile(path);
         if (path_cv != "") {
-            return cv::imread(path_cv, mode);
+            cv::Mat image = cv::imread(path_cv, mode);
+            if (image.data == NULL) {
+                std::cerr << "Couldn't read image at " << path << '\n';
+            }
+            return image;
         }
-        else return cv::Mat{};
+        else {
+            std::cerr << "Couldn't find file at " << path << '\n';
+            return cv::Mat{};
+        }
     }
 
     std::string ImageLoader::addSuffixToPathWithFileExtension(const std::string &path, const std::string &suffix) {
@@ -37,31 +43,16 @@ namespace image_manip {
         return newpath;
     }
 
-    int MaskExtractor::remove(const std::string &path_img_from, const std::string &path_img_subtract, const std::string &suffix) {
-        cv::Mat from_img = ImageLoader::readImageFromPath(path_img_from, cv::IMREAD_COLOR);
-        cv::Mat subtract_img = ImageLoader::readImageFromPath(path_img_subtract, cv::IMREAD_COLOR);
-
-        if (from_img.empty() || subtract_img.empty()) {
-            std::cout << "Could not read one of the images" << std::endl;
-            return 1;
-        }
+    int MaskExtractor::remove(const cv::Mat &from_img, const cv::Mat &subtract_img, const std::string &out_file_name) {
         cv::Mat result;
         cv::subtract(from_img, subtract_img, result);
 
-        std::string newpath = ImageLoader::addSuffixToPathWithFileExtension(path_img_from, suffix);
-        cv::imwrite(newpath, result);
+        cv::imwrite(out_file_name, result);
 
         return 0;
     }
 
-    std::vector<std::vector<cv::Point>> MaskExtractor::contour(const std::string &path_img_from, const std::string &suffix) {
-        cv::Mat from_img = ImageLoader::readImageFromPath(path_img_from, cv::IMREAD_GRAYSCALE);
-
-        if (from_img.empty()) {
-            std::cout << "Could not read image" << std::endl;
-            return std::vector<std::vector<cv::Point>>{};
-        }
-
+    std::vector<std::vector<cv::Point>> MaskExtractor::contour(const cv::Mat &from_img, const std::string &out_file_name) {
         cv::Mat result = cv::Mat::zeros(from_img.size(), CV_8UC1);;
         std::vector<std::vector<cv::Point>> contours;
         std::vector<cv::Vec4i> hierarchy;
@@ -75,32 +66,34 @@ namespace image_manip {
             drawContours(result, contours, (int)i, color, 2, cv::LINE_8, hierarchy, 0 );
         }
 
-        std::string newpath = ImageLoader::addSuffixToPathWithFileExtension(path_img_from, suffix);
-        cv::imwrite(newpath, result);
+        cv::imwrite(out_file_name, result);
         
         return contours;
     }
 
-    std::vector<cv::Point> MaskExtractor::generate_outline(const std::string& path_img_from, const std::string& suffix) {
-        cv::Mat mask = ImageLoader::readImageFromPath(path_img_from, cv::IMREAD_GRAYSCALE);
-
-        if (mask.empty())
-        {
-            std::cout << "Could not read image\n";
-            return {};
-        }
-
+    std::vector<cv::Point> MaskExtractor::generate_outline(const cv::Mat &mask, const cv::Mat &dilation_kernel,
+        cv::MorphTypes morphtype, cv::RetrievalModes contour_mode, cv::ContourApproximationModes contour_method,
+        const std::string &out_file_name) {
         // Expand nearby body parts
         cv::Mat dilated;
-        cv::Mat kernel = cv::getStructuringElement(cv::MORPH_ELLIPSE, cv::Size(15, 15));
 
-        cv::dilate(mask, dilated, kernel);
+        cv::dilate(mask, dilated, dilation_kernel);
+#ifdef SHOWSTEPS
+        cv::imwrite(
+            ImageLoader::addSuffixToPathWithFileExtension(out_file_name, "_dilated"),
+            dilated);
+#endif
 
         // Fill small gaps
-        cv::morphologyEx(dilated, dilated, cv::MORPH_CLOSE, kernel);
+        cv::morphologyEx(dilated, dilated, morphtype, dilation_kernel);
+#ifdef SHOWSTEPS
+        cv::imwrite(
+            ImageLoader::addSuffixToPathWithFileExtension(out_file_name, "_gaps_filled"),
+            dilated);
+#endif
 
         std::vector<std::vector<cv::Point>> contours;
-        cv::findContours(dilated, contours, cv::RETR_EXTERNAL, cv::CHAIN_APPROX_NONE);
+        cv::findContours(dilated, contours, contour_mode, contour_method);
 
         if (contours.empty())
             return {};
@@ -121,73 +114,53 @@ namespace image_manip {
 
         cv::drawContours( result, std::vector<std::vector<cv::Point>>{outline}, 0, cv::Scalar(255), 2);
 
-        std::string newpath = ImageLoader::addSuffixToPathWithFileExtension(path_img_from, suffix);
-
-        cv::imwrite(newpath, result);
+        cv::imwrite(out_file_name, result);
 
         return outline;
     }
 
-    int MaskExtractor::laplace(const std::string &path_img_from, const std::string &suffix) {
-        return transformAndSave(path_img_from, suffix, cv::IMREAD_COLOR, [](const cv::Mat& input) {
-            cv::Mat result;
-            cv::Laplacian(input, result, -1);
-            return result;
-        });
-    }
-
-    int MaskExtractor::threshold(const std::string &path_img_from, const std::string &suffix) {
-        cv::Mat from_img = ImageLoader::readImageFromPath(path_img_from, cv::IMREAD_COLOR);
-
-        if (from_img.empty()) {
-            std::cout << "Could not read image" << std::endl;
-            return 1;
-        }
-        
+    int MaskExtractor::laplace(const cv::Mat &from_img, const std::string &out_file_name) {
         cv::Mat result;
-
-        std::string newpath = ImageLoader::addSuffixToPathWithFileExtension(path_img_from, suffix);
-        cv::imwrite(newpath, result);
+        cv::Laplacian(from_img, result, -1);
+        cv::imwrite(out_file_name, result);
 
         return 0;
     }
 
-    int MaskExtractor::opening(const std::string &path_img_from, const std::string &suffix) {
-        cv::Mat from_img = ImageLoader::readImageFromPath(path_img_from, cv::IMREAD_COLOR);
-
-        if (from_img.empty()) {
-            std::cout << "Could not read image" << std::endl;
-            return 1;
-        }
-        
+    int MaskExtractor::threshold(const cv::Mat &from_img, const std::string &out_file_name) {
         cv::Mat result;
 
-        std::string newpath = ImageLoader::addSuffixToPathWithFileExtension(path_img_from, suffix);
-        cv::imwrite(newpath, result);
+        cv::imwrite(out_file_name, result);
 
         return 0;
     }
 
-    int MaskExtractor::hsv_test(const std::string &path_img_from, const std::string &suffix) {
-        cv::Mat from_img = ImageLoader::readImageFromPath(path_img_from, cv::IMREAD_COLOR);
+    int MaskExtractor::opening(const cv::Mat &from_img, const std::string &out_file_name) {
+        cv::Mat result;
 
-        if (from_img.empty()) {
-            std::cout << "Could not read image" << std::endl;
-            return 1;
-        }
+        cv::imwrite(out_file_name, result);
 
+        return 0;
+    }
+
+    int MaskExtractor::hsv_color_separate(const cv::Mat &from_img, const std::vector<cv::Scalar> &bounds, const std::string &out_file_name) {
         cv::Mat hsv;
         cv::cvtColor(from_img, hsv, cv::COLOR_BGR2HSV);
 
-        cv::Mat head_mask;
-        cv::inRange(
-            hsv,
-            cv::Scalar(140, 100, 100),
-            cv::Scalar(180, 255, 255),
-            head_mask);
+#ifdef SHOWSTEPS
+        cv::imwrite(
+            ImageLoader::addSuffixToPathWithFileExtension(out_file_name, "_conversion"),
+            hsv);
+#endif
+        cv::Mat result = cv::Mat::zeros(hsv.size(), CV_8UC1);
+        for (auto bound = bounds.begin(); bound != bounds.end() && bound+1 != bounds.end(); bound += 2) {
+            cv::Mat current;
+            cv::inRange(hsv, *bound, *(bound+1), current);
+            cv::bitwise_or(result, current, result);
+        }
+        
 
-        std::string newpath = ImageLoader::addSuffixToPathWithFileExtension(path_img_from, suffix);
-        cv::imwrite(newpath, head_mask);
+        cv::imwrite(out_file_name, result);
         
         return 0;
     }

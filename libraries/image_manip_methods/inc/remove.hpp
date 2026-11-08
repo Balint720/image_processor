@@ -4,6 +4,7 @@
 #include <string>
 #include <opencv2/core.hpp>
 #include <opencv2/imgcodecs.hpp>
+#include <opencv2/imgproc.hpp>
 #include <iostream>
 
 namespace image_manip {
@@ -35,19 +36,21 @@ namespace image_manip {
                 return 0;
             }
         public:
-            int remove(const std::string &path_img_from, const std::string &path_img_subtract, const std::string &suffix);
+            int remove(const cv::Mat &from_img, const cv::Mat &subtract_img, const std::string &out_file_name);
 
-            int laplace(const std::string &path_img_from, const std::string &suffix);
+            int laplace(const cv::Mat &from_img, const std::string &out_file_name);
 
-            int threshold(const std::string &path_img_from, const std::string &suffix);
+            int threshold(const cv::Mat &from_img, const std::string &out_file_name);
 
-            int opening(const std::string &path_img_from, const std::string &suffix);
+            int opening(const cv::Mat &from_img, const std::string &out_file_name);
 
-            int hsv_test(const std::string &path_img_from, const std::string &suffix);
+            int hsv_color_separate(const cv::Mat &from_img, const std::vector<cv::Scalar> &bounds, const std::string &out_file_name);
 
-            std::vector<cv::Point> generate_outline(const std::string &path_img_from, const std::string &suffix);
+            std::vector<cv::Point> generate_outline(const cv::Mat &mask, const cv::Mat &dilation_kernel,
+                cv::MorphTypes morphtype, cv::RetrievalModes contour_mode, cv::ContourApproximationModes contour_method,
+                const std::string &out_file_name);
 
-            std::vector<std::vector<cv::Point>> contour(const std::string &path_img_from, const std::string &suffix);
+            std::vector<std::vector<cv::Point>> contour(const cv::Mat &from_img, const std::string &out_file_name);
     };
 }
 
