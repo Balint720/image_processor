@@ -11,6 +11,7 @@
 
 #include <iostream>
 #include <string>
+#include <utility>
 
 static cv::RNG rng(12345);
 
@@ -43,13 +44,13 @@ namespace image_manip {
         return newpath;
     }
 
-    int MaskExtractor::remove(const cv::Mat &from_img, const cv::Mat &subtract_img, const std::string &out_file_name) {
+    cv::Mat MaskExtractor::remove(const cv::Mat &from_img, const cv::Mat &subtract_img, const std::string &out_file_name) {
         cv::Mat result;
         cv::subtract(from_img, subtract_img, result);
 
         cv::imwrite(out_file_name, result);
 
-        return 0;
+        return result;
     }
 
     std::vector<std::vector<cv::Point>> MaskExtractor::contour(const cv::Mat &from_img, const std::string &out_file_name) {
@@ -71,79 +72,92 @@ namespace image_manip {
         return contours;
     }
 
-    std::vector<cv::Point> MaskExtractor::generate_outline(const cv::Mat &mask, const cv::Mat &dilation_kernel,
+    std::vector<std::vector<cv::Point>> MaskExtractor::generate_outline(const cv::Mat &mask, const cv::Mat &dilation_kernel,
         cv::MorphTypes morphtype, cv::RetrievalModes contour_mode, cv::ContourApproximationModes contour_method,
-        const std::string &out_file_name) {
-        // Expand nearby body parts
-        cv::Mat dilated;
+        size_t min_contour_point_count, const std::string &out_file_name) {
+        cv::Mat filtered_mask = hsv_color_separate(mask,
+            {
+                cv::Scalar(0, 60, 50),
+                cv::Scalar(179, 255, 255),
+                cv::Scalar(0, 0, 50),
+                cv::Scalar(10, 59, 255),
+                cv::Scalar(170, 0, 50),
+                cv::Scalar(179, 59, 255)
+            },
+            ImageLoader::addSuffixToPathWithFileExtension(out_file_name, "_hsv_filtered"));
 
-        cv::dilate(mask, dilated, dilation_kernel);
+        cv::Mat modified_img;
+        // Expand nearby body parts
+        cv::dilate(filtered_mask, modified_img, dilation_kernel);
 #ifdef SHOWSTEPS
         cv::imwrite(
             ImageLoader::addSuffixToPathWithFileExtension(out_file_name, "_dilated"),
-            dilated);
+            modified_img);
 #endif
 
         // Fill small gaps
-        cv::morphologyEx(dilated, dilated, morphtype, dilation_kernel);
+        cv::morphologyEx(modified_img, modified_img, morphtype, dilation_kernel);
 #ifdef SHOWSTEPS
         cv::imwrite(
             ImageLoader::addSuffixToPathWithFileExtension(out_file_name, "_gaps_filled"),
-            dilated);
+            modified_img);
 #endif
+//         // Edge detection
+//         cv::Canny(dilated, dilated, 50, 200);
+// #ifdef SHOWSTEPS
+//         cv::imwrite(
+//             ImageLoader::addSuffixToPathWithFileExtension(out_file_name, "_edge_detected"),
+//             dilated);
+// #endif
 
         std::vector<std::vector<cv::Point>> contours;
-        cv::findContours(dilated, contours, contour_mode, contour_method);
+        cv::findContours(modified_img, contours, contour_mode, contour_method);
 
-        if (contours.empty())
-            return {};
-
-        auto largest = std::max_element(
-            contours.begin(),
-            contours.end(),
-            [](const auto& a, const auto& b)
-            {
-                return cv::contourArea(a) < cv::contourArea(b);
-            });
-
-        // Optional simplification
-        std::vector<cv::Point> outline;
-        cv::approxPolyDP(*largest, outline, 3.0, true);
+        std::vector<std::vector<cv::Point>> outlines;
+        outlines.reserve(contours.size());
+        for (const auto& contour : contours) {
+            std::vector<cv::Point> outline;
+            cv::approxPolyDP(contour, outline, 3.0, true);
+            if (outline.size() >= min_contour_point_count && cv::contourArea(outline) < 10000.0) {
+                outlines.push_back(std::move(outline));
+            }
+        }
 
         cv::Mat result = cv::Mat::zeros(mask.size(), CV_8UC1);
-
-        cv::drawContours( result, std::vector<std::vector<cv::Point>>{outline}, 0, cv::Scalar(255), 2);
+        if (!outlines.empty()) {
+            cv::drawContours(result, outlines, -1, cv::Scalar(255), 2);
+        }
 
         cv::imwrite(out_file_name, result);
 
-        return outline;
+        return outlines;
     }
 
-    int MaskExtractor::laplace(const cv::Mat &from_img, const std::string &out_file_name) {
+    cv::Mat MaskExtractor::laplace(const cv::Mat &from_img, const std::string &out_file_name) {
         cv::Mat result;
         cv::Laplacian(from_img, result, -1);
         cv::imwrite(out_file_name, result);
 
-        return 0;
+        return result;
     }
 
-    int MaskExtractor::threshold(const cv::Mat &from_img, const std::string &out_file_name) {
+    cv::Mat MaskExtractor::threshold(const cv::Mat &from_img, const std::string &out_file_name) {
         cv::Mat result;
 
         cv::imwrite(out_file_name, result);
 
-        return 0;
+        return result;
     }
 
-    int MaskExtractor::opening(const cv::Mat &from_img, const std::string &out_file_name) {
+    cv::Mat MaskExtractor::opening(const cv::Mat &from_img, const std::string &out_file_name) {
         cv::Mat result;
 
         cv::imwrite(out_file_name, result);
 
-        return 0;
+        return result;
     }
 
-    int MaskExtractor::hsv_color_separate(const cv::Mat &from_img, const std::vector<cv::Scalar> &bounds, const std::string &out_file_name) {
+    cv::Mat MaskExtractor::hsv_color_separate(const cv::Mat &from_img, const std::vector<cv::Scalar> &bounds, const std::string &out_file_name) {
         cv::Mat hsv;
         cv::cvtColor(from_img, hsv, cv::COLOR_BGR2HSV);
 
@@ -162,7 +176,6 @@ namespace image_manip {
 
         cv::imwrite(out_file_name, result);
         
-        return 0;
+        return result;
     }
 }
-

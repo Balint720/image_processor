@@ -107,7 +107,7 @@ std::vector<std::vector<cv::Point>> drawOutline(std::string_view folder_path) {
     image_manip::MaskExtractor contourer {};
     machine_learning_utils::UltralyticsLabelWriter label_writer {};
 
-    cv::Mat kernel = cv::getStructuringElement(cv::MORPH_ELLIPSE, cv::Size(8, 8));
+    cv::Mat kernel = cv::getStructuringElement(cv::MORPH_ELLIPSE, cv::Size(11, 11));
 
     for (const auto& entry : std::filesystem::directory_iterator(folder_path)) {
         const std::string body_mask_stem = entry.path().stem().string();
@@ -123,7 +123,7 @@ std::vector<std::vector<cv::Point>> drawOutline(std::string_view folder_path) {
 
         const cv::Mat body_mask = image_manip::ImageLoader::readImageFromPath(
             entry.path().string(),
-            cv::IMREAD_GRAYSCALE);
+            cv::IMREAD_COLOR);
         if (body_mask.empty()) {
             std::cerr << "Could not read body mask for outline: " << entry.path() << '\n';
             continue;
@@ -132,14 +132,15 @@ std::vector<std::vector<cv::Point>> drawOutline(std::string_view folder_path) {
         std::vector<std::vector<cv::Point>> label_contours;
         std::vector<int> labels;
 
-        const auto body_contour = contourer.generate_outline(
+        const auto body_contours = contourer.generate_outline(
             body_mask,
             kernel,
             cv::MORPH_CLOSE,
             cv::RETR_EXTERNAL,
             cv::CHAIN_APPROX_NONE,
+            5,
             image_manip::ImageLoader::addSuffixToPathWithFileExtension(entry.path().string(), "_contour"));
-        if (body_contour.size() >= 3) {
+        for (const auto& body_contour : body_contours) {
             contours.push_back(body_contour);
             label_contours.push_back(body_contour);
             labels.push_back(0);
@@ -151,22 +152,23 @@ std::vector<std::vector<cv::Point>> drawOutline(std::string_view folder_path) {
         if (std::filesystem::exists(head_mask_path)) {
             const cv::Mat head_mask = image_manip::ImageLoader::readImageFromPath(
                 head_mask_path.string(),
-                cv::IMREAD_GRAYSCALE);
+                cv::IMREAD_COLOR);
             if (head_mask.empty()) {
                 std::cerr << "Could not read head mask for outline: " << head_mask_path << '\n';
             } else if (head_mask.size() != body_mask.size()) {
                 std::cerr << "Head mask dimensions do not match body mask: " << head_mask_path << '\n';
             } else {
-                const auto head_contour = contourer.generate_outline(
+                const auto head_contours = contourer.generate_outline(
                     head_mask,
                     kernel,
                     cv::MORPH_CLOSE,
                     cv::RETR_EXTERNAL,
                     cv::CHAIN_APPROX_NONE,
+                    4,
                     image_manip::ImageLoader::addSuffixToPathWithFileExtension(
                         head_mask_path.string(),
                         "_contour"));
-                if (head_contour.size() >= 3) {
+                for (const auto& head_contour : head_contours) {
                     contours.push_back(head_contour);
                     label_contours.push_back(head_contour);
                     labels.push_back(1);
