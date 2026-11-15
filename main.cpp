@@ -14,90 +14,76 @@ static constexpr char kBasePath[] = "/home/ram/Projects/counter_strike_cv/soluti
 
 namespace fs = std::filesystem;
 
-void getHitboxMasks(std::string_view folder_path) {
-    std::vector<fs::directory_entry> file_entries;
-
-    for (const auto& entry : std::filesystem::directory_iterator(folder_path)) {
-        file_entries.push_back(entry);
-    }
-
-    std::sort(
-        file_entries.begin(),
-        file_entries.end(),
-        [](const fs::directory_entry &a, const fs::directory_entry &b) {
-            return a.path() < b.path();
-        }
-    );
-
-    image_manip::MaskExtractor remover {};
-    for (auto entry = file_entries.begin(); entry + 1 < file_entries.end(); entry += 2) {
-        remover.remove(
-            image_manip::ImageLoader::readImageFromPath(
-                (entry+1)->path().string(),
-                cv::IMREAD_COLOR),
-            image_manip::ImageLoader::readImageFromPath(
-                (entry)->path().string(),
-                cv::IMREAD_COLOR),
-            image_manip::ImageLoader::addSuffixToPathWithFileExtension(entry->path().string(), "_mask"));
-    }
+bool hasSuffix(std::string_view value, std::string_view suffix) {
+    return value.size() >= suffix.size() &&
+        value.compare(value.size() - suffix.size(), suffix.size(), suffix) == 0;
 }
 
-std::vector<std::vector<std::vector<cv::Point>>> drawContours(std::string_view folder_path) {
-    std::vector<std::vector<std::vector<cv::Point>>> contours {};
-    contours.reserve(50);
-
-    image_manip::MaskExtractor contourer {};
-    machine_learning_utils::UltralyticsLabelWriter label_writer {};
-
-    for (const auto& entry : std::filesystem::directory_iterator(folder_path)) {
-        std::string label_stem = entry.path().stem().string();
-        constexpr std::string_view mask_suffix = "_mask";
-        if (label_stem.size() < mask_suffix.size() ||
-            label_stem.compare(label_stem.size() - mask_suffix.size(), mask_suffix.size(), mask_suffix) != 0) {
-            continue;
-        }
-
-        const auto image_contours = contourer.contour(
-            image_manip::ImageLoader::readImageFromPath(
-                entry.path().string(),
-                cv::IMREAD_GRAYSCALE),
-            image_manip::ImageLoader::addSuffixToPathWithFileExtension(entry.path().string(), "_contour"));
-        contours.push_back(image_contours);
-
-        const cv::Mat source_image = cv::imread(entry.path().string(), cv::IMREAD_GRAYSCALE);
-        if (source_image.empty()) {
-            std::cerr << "Could not read mask image for YOLO labels: " << entry.path() << '\n';
-            continue;
-        }
-
-        label_stem.resize(label_stem.size() - mask_suffix.size());
-
-        const std::filesystem::path label_path =
-            entry.path().parent_path() / (label_stem + ".txt");
-        
-        std::vector<std::vector<cv::Point>> label_contours;
-        label_contours.reserve(image_contours.size());
-
-        for (const auto& contour : image_contours) {
-            if (contour.size() >= 3) {
-                label_contours.push_back(contour);
-            }
-        }
-        if (label_contours.size() != image_contours.size()) {
-            std::cerr << "Skipped " << image_contours.size() - label_contours.size()
-                      << " contour(s) with fewer than three points in " << entry.path() << '\n';
-        }
-
-        const std::vector<int> labels(label_contours.size(), 0);
-        label_writer.write(
-            label_path,
-            labels,
-            label_contours,
-            source_image.cols,
-            source_image.rows);
+bool isHitboxImageStem(std::string_view stem) {
+    constexpr std::string_view hitbox_tag = "_hitbox";
+    const std::size_t hitbox_position = stem.find(hitbox_tag);
+    if (hitbox_position == std::string_view::npos) {
+        return false;
     }
 
-    return contours;
+    const std::string_view frame_suffix = stem.substr(hitbox_position + hitbox_tag.size());
+    if (frame_suffix.empty()) {
+        return true;
+    }
+    if (frame_suffix.front() != '_' || frame_suffix.size() == 1) {
+        return false;
+    }
+
+    for (const char digit : frame_suffix.substr(1)) {
+        if (digit < '0' || digit > '9') {
+            return false;
+        }
+    }
+    return true;
+}
+
+void getHitboxMasks(std::string_view folder_path) {
+    image_manip::MaskExtractor remover {};
+    constexpr std::string_view hitbox_tag = "_hitbox";
+
+    for (const auto& entry : fs::directory_iterator(folder_path)) {
+        if (!entry.is_regular_file() || entry.path().extension() != ".png") {
+            continue;
+        }
+
+        std::string hitbox_stem = entry.path().stem().string();
+        const std::size_t hitbox_position = hitbox_stem.find(hitbox_tag);
+        if (!isHitboxImageStem(hitbox_stem)) {
+            continue;
+        }
+
+        std::string source_stem = hitbox_stem;
+        source_stem.erase(hitbox_position, hitbox_tag.size());
+        const fs::path source_path =
+            entry.path().parent_path() / (source_stem + entry.path().extension().string());
+        if (!fs::is_regular_file(source_path)) {
+            std::cerr << "Could not find source image for hitbox: " << entry.path() << '\n';
+            continue;
+        }
+
+        const cv::Mat hitbox_image = image_manip::ImageLoader::readImageFromPath(
+            entry.path().string(),
+            cv::IMREAD_COLOR);
+        const cv::Mat source_image = image_manip::ImageLoader::readImageFromPath(
+            source_path.string(),
+            cv::IMREAD_COLOR);
+        if (hitbox_image.empty() || source_image.empty()) {
+            std::cerr << "Could not create mask for hitbox: " << entry.path() << '\n';
+            continue;
+        }
+
+        remover.remove(
+            hitbox_image,
+            source_image,
+            image_manip::ImageLoader::addSuffixToPathWithFileExtension(
+                entry.path().string(),
+                "_mask"));
+    }
 }
 
 std::vector<std::vector<cv::Point>> drawOutline(std::string_view folder_path) {
@@ -107,7 +93,8 @@ std::vector<std::vector<cv::Point>> drawOutline(std::string_view folder_path) {
     image_manip::MaskExtractor contourer {};
     machine_learning_utils::UltralyticsLabelWriter label_writer {};
 
-    cv::Mat kernel = cv::getStructuringElement(cv::MORPH_ELLIPSE, cv::Size(11, 11));
+    cv::Mat kernel1 = cv::getStructuringElement(cv::MORPH_ELLIPSE, cv::Size(7, 7));
+    cv::Mat kernel2 = cv::getStructuringElement(cv::MORPH_ELLIPSE, cv::Size(15, 15));
 
     for (const auto& entry : std::filesystem::directory_iterator(folder_path)) {
         const std::string body_mask_stem = entry.path().stem().string();
@@ -134,7 +121,8 @@ std::vector<std::vector<cv::Point>> drawOutline(std::string_view folder_path) {
 
         const auto body_contours = contourer.generate_outline(
             body_mask,
-            kernel,
+            kernel1,
+            kernel2,
             cv::MORPH_CLOSE,
             cv::RETR_EXTERNAL,
             cv::CHAIN_APPROX_NONE,
@@ -160,7 +148,8 @@ std::vector<std::vector<cv::Point>> drawOutline(std::string_view folder_path) {
             } else {
                 const auto head_contours = contourer.generate_outline(
                     head_mask,
-                    kernel,
+                    kernel1,
+                    kernel2,
                     cv::MORPH_CLOSE,
                     cv::RETR_EXTERNAL,
                     cv::CHAIN_APPROX_NONE,
@@ -210,22 +199,77 @@ void applyLaplace(std::string_view folder_path) {
 }
 
 void hsvConversion(std::string_view folder_path) {
-    std::vector<fs::directory_entry> file_entries;
-
     image_manip::MaskExtractor mask_getter {};
     for (const auto &entry : std::filesystem::directory_iterator(folder_path)) {
-        if (entry.path().string().find("mask.") != std::string::npos) {
-            mask_getter.hsv_color_separate(
-            image_manip::ImageLoader::readImageFromPath(
+        if (!entry.is_regular_file() || entry.path().extension() != ".png" ||
+            !hasSuffix(entry.path().stem().string(), "_mask")) {
+            continue;
+        }
+
+        const cv::Mat body_mask = image_manip::ImageLoader::readImageFromPath(
                 entry.path().string(),
-                cv::IMREAD_COLOR),
+                cv::IMREAD_COLOR);
+        if (body_mask.empty()) {
+            std::cerr << "Could not create head mask from body mask: " << entry.path() << '\n';
+            continue;
+        }
+
+        mask_getter.hsv_color_separate(
+            body_mask,
             {
                 cv::Scalar(0, 127, 127),
                 cv::Scalar(10, 255, 255),
                 cv::Scalar(170, 127, 127),
                 cv::Scalar(179, 255, 255),
             },
-             image_manip::ImageLoader::addSuffixToPathWithFileExtension(entry.path().string(), "_head"));
+            image_manip::ImageLoader::addSuffixToPathWithFileExtension(
+                entry.path().string(),
+                "_head"));
+    }
+}
+
+void checkOutput(std::string_view folder_path) {
+    std::vector<std::vector<cv::Point>> contours {};
+    contours.reserve(50);
+
+    image_manip::MaskExtractor combiner {};
+
+    for (const auto& entry : std::filesystem::directory_iterator(folder_path)) {
+        const std::string original_stem = entry.path().stem().string();
+        constexpr std::string_view hitbox_suffix = "_hitbox";
+        if (!entry.is_regular_file() ||
+            entry.path().extension() != ".png" ||
+            original_stem.find(hitbox_suffix) != std::string::npos) {
+            continue;
+        }
+
+        const cv::Mat original = image_manip::ImageLoader::readImageFromPath(
+            entry.path().string(),
+            cv::IMREAD_COLOR);
+        if (original.empty()) {
+            std::cerr << "Could not read image: " << entry.path() << '\n';
+            continue;
+        }
+
+        std::filesystem::path outline_path =
+            entry.path().parent_path() /
+            (original_stem + "_hitbox_mask_contour" + entry.path().extension().string());
+        
+        if (std::filesystem::exists(outline_path)) {
+            const cv::Mat outline = image_manip::ImageLoader::readImageFromPath(
+                outline_path.string(),
+                cv::IMREAD_COLOR);
+            if (outline.empty()) {
+                std::cerr << "Could not read outline: " << outline_path << '\n';
+            } else {
+                combiner.combine(
+                    original,
+                    outline,
+                    image_manip::ImageLoader::addSuffixToPathWithFileExtension(
+                        entry.path().string(),
+                        "_combined")
+                );
+            }
         }
     }
 }
@@ -252,9 +296,10 @@ int main(int argc, char** argv){
 
     std::cout << "Folder path: " << folder_path_str << std::endl;
     
-    //getHitboxMasks(folder_path_str);
-    //hsvConversion(folder_path_str);
+    getHitboxMasks(folder_path_str);
+    hsvConversion(folder_path_str);
     auto contours = drawOutline(folder_path_str);
+    checkOutput(folder_path_str);
     
 
 

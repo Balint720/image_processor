@@ -53,26 +53,16 @@ namespace image_manip {
         return result;
     }
 
-    std::vector<std::vector<cv::Point>> MaskExtractor::contour(const cv::Mat &from_img, const std::string &out_file_name) {
-        cv::Mat result = cv::Mat::zeros(from_img.size(), CV_8UC1);;
-        std::vector<std::vector<cv::Point>> contours;
-        std::vector<cv::Vec4i> hierarchy;
-        contours.reserve(50);
-        hierarchy.reserve(50);
-        cv::findContours(from_img, contours, hierarchy, cv::RETR_TREE, cv::CHAIN_APPROX_SIMPLE );
-
-        for( size_t i = 0; i< contours.size(); i++ )
-        {
-            cv::Scalar color = cv::Scalar(rng.uniform(0, 256), rng.uniform(0,256), rng.uniform(0,256) );
-            drawContours(result, contours, (int)i, color, 2, cv::LINE_8, hierarchy, 0 );
-        }
+    cv::Mat MaskExtractor::combine(const cv::Mat &from_img, const cv::Mat &subtract_img, const std::string &out_file_name) {
+        cv::Mat result;
+        cv::bitwise_or(from_img, subtract_img, result);
 
         cv::imwrite(out_file_name, result);
-        
-        return contours;
+
+        return result;
     }
 
-    std::vector<std::vector<cv::Point>> MaskExtractor::generate_outline(const cv::Mat &mask, const cv::Mat &dilation_kernel,
+    std::vector<std::vector<cv::Point>> MaskExtractor::generate_outline(const cv::Mat &mask, const cv::Mat &dilation_kernel, const cv::Mat &morph_kernel,
         cv::MorphTypes morphtype, cv::RetrievalModes contour_mode, cv::ContourApproximationModes contour_method,
         size_t min_contour_point_count, const std::string &out_file_name) {
         cv::Mat filtered_mask = hsv_color_separate(mask,
@@ -82,7 +72,9 @@ namespace image_manip {
                 cv::Scalar(0, 0, 50),
                 cv::Scalar(10, 59, 255),
                 cv::Scalar(170, 0, 50),
-                cv::Scalar(179, 59, 255)
+                cv::Scalar(179, 59, 255),
+                cv::Scalar(0, 80, 0),
+                cv::Scalar(179, 240, 255)
             },
             ImageLoader::addSuffixToPathWithFileExtension(out_file_name, "_hsv_filtered"));
 
@@ -96,7 +88,7 @@ namespace image_manip {
 #endif
 
         // Fill small gaps
-        cv::morphologyEx(modified_img, modified_img, morphtype, dilation_kernel);
+        cv::morphologyEx(modified_img, modified_img, morphtype, morph_kernel);
 #ifdef SHOWSTEPS
         cv::imwrite(
             ImageLoader::addSuffixToPathWithFileExtension(out_file_name, "_gaps_filled"),
@@ -117,8 +109,8 @@ namespace image_manip {
         outlines.reserve(contours.size());
         for (const auto& contour : contours) {
             std::vector<cv::Point> outline;
-            cv::approxPolyDP(contour, outline, 3.0, true);
-            if (outline.size() >= min_contour_point_count && cv::contourArea(outline) < 10000.0) {
+            cv::approxPolyDP(contour, outline, 0.005 * cv::arcLength(contour, true), true);
+            if (outline.size() >= min_contour_point_count && cv::contourArea(outline) < 30000.0) {
                 outlines.push_back(std::move(outline));
             }
         }

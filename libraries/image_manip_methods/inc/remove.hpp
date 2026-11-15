@@ -38,6 +38,8 @@ namespace image_manip {
         public:
             cv::Mat remove(const cv::Mat &from_img, const cv::Mat &subtract_img, const std::string &out_file_name);
 
+            cv::Mat combine(const cv::Mat &from_img, const cv::Mat &subtract_img, const std::string &out_file_name);
+
             cv::Mat laplace(const cv::Mat &from_img, const std::string &out_file_name);
 
             cv::Mat threshold(const cv::Mat &from_img, const std::string &out_file_name);
@@ -46,11 +48,9 @@ namespace image_manip {
 
             cv::Mat hsv_color_separate(const cv::Mat &from_img, const std::vector<cv::Scalar> &bounds, const std::string &out_file_name);
 
-            std::vector<std::vector<cv::Point>> generate_outline(const cv::Mat &mask, const cv::Mat &dilation_kernel,
+            std::vector<std::vector<cv::Point>> generate_outline(const cv::Mat &mask, const cv::Mat &dilation_kernel, const cv::Mat &morph_kernel,
                 cv::MorphTypes morphtype, cv::RetrievalModes contour_mode, cv::ContourApproximationModes contour_method,
                 size_t min_contour_point_count, const std::string &out_file_name);
-
-            std::vector<std::vector<cv::Point>> contour(const cv::Mat &from_img, const std::string &out_file_name);
     };
 }
 
