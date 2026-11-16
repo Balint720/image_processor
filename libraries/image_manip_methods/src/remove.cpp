@@ -109,7 +109,7 @@ namespace image_manip {
         outlines.reserve(contours.size());
         for (const auto& contour : contours) {
             std::vector<cv::Point> outline;
-            cv::approxPolyDP(contour, outline, 0.005 * cv::arcLength(contour, true), true);
+            cv::approxPolyDP(contour, outline, 0.05 * cv::arcLength(contour, true), true);
             if (outline.size() >= min_contour_point_count && cv::contourArea(outline) < 30000.0) {
                 outlines.push_back(std::move(outline));
             }
