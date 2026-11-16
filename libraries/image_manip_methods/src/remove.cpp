@@ -73,8 +73,8 @@ namespace image_manip {
                 cv::Scalar(10, 59, 255),
                 cv::Scalar(170, 0, 50),
                 cv::Scalar(179, 59, 255),
-                cv::Scalar(0, 80, 0),
-                cv::Scalar(179, 240, 255)
+                cv::Scalar(0, 20, 0),
+                cv::Scalar(179, 90, 100)
             },
             ImageLoader::addSuffixToPathWithFileExtension(out_file_name, "_hsv_filtered"));
 
