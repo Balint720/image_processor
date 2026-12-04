@@ -1,5 +1,5 @@
 #include <iostream>
-#include "remove.hpp"
+#include "mask_extractor.hpp"
 #include "image_loc_mapper/mapper.hpp"
 #include <fstream>
 #include <cstring>
@@ -94,7 +94,7 @@ std::vector<std::vector<cv::Point>> drawOutline(std::string_view folder_path) {
     machine_learning_utils::UltralyticsLabelWriter label_writer {};
 
     cv::Mat kernel1 = cv::getStructuringElement(cv::MORPH_ELLIPSE, cv::Size(7, 7));
-    cv::Mat kernel2 = cv::getStructuringElement(cv::MORPH_ELLIPSE, cv::Size(15, 15));
+    cv::Mat kernel2 = cv::getStructuringElement(cv::MORPH_ELLIPSE, cv::Size(33, 33));
 
     for (const auto& entry : std::filesystem::directory_iterator(folder_path)) {
         const std::string body_mask_stem = entry.path().stem().string();
@@ -185,19 +185,6 @@ std::vector<std::vector<cv::Point>> drawOutline(std::string_view folder_path) {
     return contours;
 }
 
-void applyLaplace(std::string_view folder_path) {
-    std::vector<fs::directory_entry> file_entries;
-
-    image_manip::MaskExtractor laplacer {};
-    for (const auto &entry : std::filesystem::directory_iterator(folder_path)) {
-        laplacer.laplace(
-            image_manip::ImageLoader::readImageFromPath(
-                entry.path().string(),
-                cv::IMREAD_COLOR),
-             image_manip::ImageLoader::addSuffixToPathWithFileExtension(entry.path().string(), "_laplaced"));
-    }
-}
-
 void hsvConversion(std::string_view folder_path) {
     image_manip::MaskExtractor mask_getter {};
     for (const auto &entry : std::filesystem::directory_iterator(folder_path)) {
@@ -216,12 +203,7 @@ void hsvConversion(std::string_view folder_path) {
 
         mask_getter.hsv_color_separate(
             body_mask,
-            {
-                cv::Scalar(0, 127, 127),
-                cv::Scalar(10, 255, 255),
-                cv::Scalar(170, 127, 127),
-                cv::Scalar(179, 255, 255),
-            },
+            image_manip::MaskExtractor::head_hsv_bounds,
             image_manip::ImageLoader::addSuffixToPathWithFileExtension(
                 entry.path().string(),
                 "_head"));
@@ -274,6 +256,41 @@ void checkOutput(std::string_view folder_path) {
     }
 }
 
+void testFunc(std::string_view folder_path) {
+    image_manip::MaskExtractor tester {};
+
+
+    for (const auto& entry : std::filesystem::directory_iterator(folder_path)) {
+        const std::string body_mask_stem = entry.path().stem().string();
+        constexpr std::string_view mask_suffix = "_mask";
+        if (!entry.is_regular_file() ||
+            body_mask_stem.size() < mask_suffix.size() ||
+            body_mask_stem.compare(
+                body_mask_stem.size() - mask_suffix.size(),
+                mask_suffix.size(),
+                mask_suffix) != 0) {
+            continue;
+        }
+
+        const cv::Mat original = image_manip::ImageLoader::readImageFromPath(
+            entry.path().string(),
+            cv::IMREAD_COLOR);
+        if (original.empty()) {
+            std::cerr << "Could not read image: " << entry.path() << '\n';
+            continue;
+        }
+
+        tester.canny_edge(
+            original,
+            50,
+            200,
+            5,
+            entry.path().string()
+        );
+
+    }
+}
+
 int main(int argc, char** argv){
     std::cout << "Hello, from image_processor!\n";
 
@@ -296,12 +313,12 @@ int main(int argc, char** argv){
 
     std::cout << "Folder path: " << folder_path_str << std::endl;
     
-    getHitboxMasks(folder_path_str);
+    // getHitboxMasks(folder_path_str);
     hsvConversion(folder_path_str);
     auto contours = drawOutline(folder_path_str);
     checkOutput(folder_path_str);
     
-
+    // testFunc(folder_path_str);
 
 
     return 0;

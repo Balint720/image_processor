@@ -11,11 +11,11 @@ target_link_libraries(image_manip_methods
 
 target_sources(image_manip_methods
     PRIVATE
-        src/remove.cpp
+        src/mask_extractor.cpp
     PUBLIC
         FILE_SET HEADERS
         BASE_DIRS
             inc
         FILES
-            inc/remove.hpp
+            inc/mask_extractor.hpp
 )

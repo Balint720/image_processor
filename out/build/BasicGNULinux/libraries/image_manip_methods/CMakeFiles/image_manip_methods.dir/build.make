@@ -72,28 +72,28 @@ include libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/flags.m
 libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/codegen:
 .PHONY : libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/codegen
 
-libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/remove.cpp.o: libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/flags.make
-libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/remove.cpp.o: /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/src/remove.cpp
-libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/remove.cpp.o: libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/remove.cpp.o"
-	cd /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/image_manip_methods && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/remove.cpp.o -MF CMakeFiles/image_manip_methods.dir/src/remove.cpp.o.d -o CMakeFiles/image_manip_methods.dir/src/remove.cpp.o -c /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/src/remove.cpp
+libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.o: libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/flags.make
+libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.o: /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/src/mask_extractor.cpp
+libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.o: libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.o"
+	cd /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/image_manip_methods && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.o -MF CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.o.d -o CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.o -c /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/src/mask_extractor.cpp
 
-libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/remove.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/image_manip_methods.dir/src/remove.cpp.i"
-	cd /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/image_manip_methods && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/src/remove.cpp > CMakeFiles/image_manip_methods.dir/src/remove.cpp.i
+libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.i"
+	cd /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/image_manip_methods && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/src/mask_extractor.cpp > CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.i
 
-libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/remove.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/image_manip_methods.dir/src/remove.cpp.s"
-	cd /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/image_manip_methods && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/src/remove.cpp -o CMakeFiles/image_manip_methods.dir/src/remove.cpp.s
+libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.s"
+	cd /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/image_manip_methods && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/src/mask_extractor.cpp -o CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.s
 
 # Object files for target image_manip_methods
 image_manip_methods_OBJECTS = \
-"CMakeFiles/image_manip_methods.dir/src/remove.cpp.o"
+"CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.o"
 
 # External object files for target image_manip_methods
 image_manip_methods_EXTERNAL_OBJECTS =
 
-libraries/image_manip_methods/libimage_manip_methods.a: libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/remove.cpp.o
+libraries/image_manip_methods/libimage_manip_methods.a: libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.o
 libraries/image_manip_methods/libimage_manip_methods.a: libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/build.make
 libraries/image_manip_methods/libimage_manip_methods.a: libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX static library libimage_manip_methods.a"

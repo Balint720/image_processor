@@ -1,6 +1,6 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/image_manip_methods.dir/src/remove.cpp.o"
-  "CMakeFiles/image_manip_methods.dir/src/remove.cpp.o.d"
+  "CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.o"
+  "CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.o.d"
   "libimage_manip_methods.a"
   "libimage_manip_methods.pdb"
 )

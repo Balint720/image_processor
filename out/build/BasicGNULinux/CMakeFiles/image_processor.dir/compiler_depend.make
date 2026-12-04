@@ -5,7 +5,7 @@ CMakeFiles/image_processor.dir/main.cpp.o: /home/ram/Projects/counter_strike_cv/
   /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_details/inc/image_details/classes.hpp \
   /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_loc_mapper/inc/image_loc_mapper/coords.hpp \
   /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_loc_mapper/inc/image_loc_mapper/mapper.hpp \
-  /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/inc/remove.hpp \
+  /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/inc/mask_extractor.hpp \
   /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/machine_learning_utils/inc/machine_learning_utils/ultralytics_label_writer.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
@@ -1183,6 +1183,10 @@ CMakeFiles/image_processor.dir/main.cpp.o:
 
 /usr/include/c++/15/bits/fstream.tcc:
 
+/usr/include/opencv4/opencv2/stitching/detail/warpers.hpp:
+
+/usr/include/c++/15/bits/fs_dir.h:
+
 /usr/include/c++/15/bits/locale_facets_nonio.tcc:
 
 /usr/include/c++/15/bits/hashtable.h:
@@ -1190,6 +1194,8 @@ CMakeFiles/image_processor.dir/main.cpp.o:
 /usr/lib/x86_64-linux-gnu/liblber.so.2:
 
 /usr/include/opencv4/opencv2/objdetect/detection_based_tracker.hpp:
+
+/usr/include/c++/15/bits/functional_hash.h:
 
 /usr/lib/x86_64-linux-gnu/libfygm.so.0:
 
@@ -1244,6 +1250,8 @@ CMakeFiles/image_processor.dir/main.cpp.o:
 /usr/include/c++/15/string_view:
 
 /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h:
+
+/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/inc/mask_extractor.hpp:
 
 /usr/lib/x86_64-linux-gnu/libabsl_tracing_internal.so.20260107:
 
@@ -1355,6 +1363,10 @@ libraries/image_loc_mapper/libimage_loc_mapper.a:
 
 /usr/include/c++/15/bits/stl_iterator_base_types.h:
 
+/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_details/inc/image_details/classes.hpp:
+
+/usr/include/c++/15/bits/align.h:
+
 /usr/include/c++/15/chrono:
 
 /usr/include/c++/15/math.h:
@@ -1370,26 +1382,6 @@ libraries/image_loc_mapper/libimage_loc_mapper.a:
 /usr/lib/i386-linux-gnu/libresolv.so.2:
 
 /usr/lib/i386-linux-gnu/libsharpyuv.so.0:
-
-/usr/include/c++/15/bits/functional_hash.h:
-
-/usr/include/opencv4/opencv2/stitching/detail/warpers.hpp:
-
-/usr/include/c++/15/bits/fs_dir.h:
-
-/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/inc/remove.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/uio_lim.h:
-
-/usr/lib/x86_64-linux-gnu/libopencv_dnn_superres.so.4.10.0:
-
-/usr/include/asm-generic/errno.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_sched_param.h:
-
-/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_details/inc/image_details/classes.hpp:
-
-/usr/include/c++/15/bits/align.h:
 
 /usr/include/c++/15/typeinfo:
 
@@ -1508,6 +1500,12 @@ libraries/image_loc_mapper/libimage_loc_mapper.a:
 /usr/lib/i386-linux-gnu/libidn2.so.0:
 
 /usr/include/c++/15/bits/atomic_base.h:
+
+/usr/lib/x86_64-linux-gnu/libopencv_dnn_superres.so.4.10.0:
+
+/usr/include/asm-generic/errno.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/struct_sched_param.h:
 
 /usr/include/c++/15/bits/basic_ios.h:
 
@@ -2010,6 +2008,8 @@ libraries/image_manip_methods/libimage_manip_methods.a:
 /usr/include/x86_64-linux-gnu/bits/typesizes.h:
 
 /usr/include/x86_64-linux-gnu/bits/uintn-identity.h:
+
+/usr/include/x86_64-linux-gnu/bits/uio_lim.h:
 
 /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h:
 

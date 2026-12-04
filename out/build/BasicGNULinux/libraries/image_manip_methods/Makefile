@@ -130,29 +130,29 @@ image_manip_methods/fast:
 	cd /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux && $(MAKE) $(MAKESILENT) -f libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/build.make libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/build
 .PHONY : image_manip_methods/fast
 
-src/remove.o: src/remove.cpp.o
-.PHONY : src/remove.o
+src/mask_extractor.o: src/mask_extractor.cpp.o
+.PHONY : src/mask_extractor.o
 
 # target to build an object file
-src/remove.cpp.o:
-	cd /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux && $(MAKE) $(MAKESILENT) -f libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/build.make libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/remove.cpp.o
-.PHONY : src/remove.cpp.o
+src/mask_extractor.cpp.o:
+	cd /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux && $(MAKE) $(MAKESILENT) -f libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/build.make libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.o
+.PHONY : src/mask_extractor.cpp.o
 
-src/remove.i: src/remove.cpp.i
-.PHONY : src/remove.i
+src/mask_extractor.i: src/mask_extractor.cpp.i
+.PHONY : src/mask_extractor.i
 
 # target to preprocess a source file
-src/remove.cpp.i:
-	cd /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux && $(MAKE) $(MAKESILENT) -f libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/build.make libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/remove.cpp.i
-.PHONY : src/remove.cpp.i
+src/mask_extractor.cpp.i:
+	cd /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux && $(MAKE) $(MAKESILENT) -f libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/build.make libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.i
+.PHONY : src/mask_extractor.cpp.i
 
-src/remove.s: src/remove.cpp.s
-.PHONY : src/remove.s
+src/mask_extractor.s: src/mask_extractor.cpp.s
+.PHONY : src/mask_extractor.s
 
 # target to generate assembly for a file
-src/remove.cpp.s:
-	cd /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux && $(MAKE) $(MAKESILENT) -f libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/build.make libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/remove.cpp.s
-.PHONY : src/remove.cpp.s
+src/mask_extractor.cpp.s:
+	cd /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux && $(MAKE) $(MAKESILENT) -f libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/build.make libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.s
+.PHONY : src/mask_extractor.cpp.s
 
 # Help Target
 help:
@@ -163,9 +163,9 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... image_manip_methods"
-	@echo "... src/remove.o"
-	@echo "... src/remove.i"
-	@echo "... src/remove.s"
+	@echo "... src/mask_extractor.o"
+	@echo "... src/mask_extractor.i"
+	@echo "... src/mask_extractor.s"
 .PHONY : help
 
 

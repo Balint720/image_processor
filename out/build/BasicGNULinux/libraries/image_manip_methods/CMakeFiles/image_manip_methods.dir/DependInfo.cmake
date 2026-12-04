@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/src/remove.cpp" "libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/remove.cpp.o" "gcc" "libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/remove.cpp.o.d"
+  "/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/src/mask_extractor.cpp" "libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.o" "gcc" "libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

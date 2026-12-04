@@ -19,8 +19,8 @@
 },
 {
   "directory": "/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/out/build/BasicGNULinux/libraries/image_manip_methods",
-  "command": "/usr/bin/g++  -I/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/inc -I/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_details/inc -isystem /usr/include/opencv4 -g -o CMakeFiles/image_manip_methods.dir/src/remove.cpp.o -c /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/src/remove.cpp",
-  "file": "/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/src/remove.cpp",
-  "output": "libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/remove.cpp.o"
+  "command": "/usr/bin/g++  -I/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/inc -I/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_details/inc -isystem /usr/include/opencv4 -g -o CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.o -c /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/src/mask_extractor.cpp",
+  "file": "/home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/src/mask_extractor.cpp",
+  "output": "libraries/image_manip_methods/CMakeFiles/image_manip_methods.dir/src/mask_extractor.cpp.o"
 }
 ]

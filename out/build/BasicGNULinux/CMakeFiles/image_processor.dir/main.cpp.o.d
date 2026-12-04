@@ -161,7 +161,7 @@ CMakeFiles/image_processor.dir/main.cpp.o: \
  /usr/include/c++/15/bits/basic_ios.tcc \
  /usr/include/c++/15/bits/ostream.tcc /usr/include/c++/15/istream \
  /usr/include/c++/15/bits/istream.tcc \
- /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/inc/remove.hpp \
+ /home/ram/Projects/counter_strike_cv/solution/collection/image_processor/libraries/image_manip_methods/inc/mask_extractor.hpp \
  /usr/include/opencv4/opencv2/core.hpp \
  /usr/include/opencv4/opencv2/core/cvdef.h \
  /usr/include/opencv4/opencv2/core/version.hpp /usr/include/c++/15/limits \
